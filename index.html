@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SkyTrack Pro – Live Operations Center</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-left">
+      <div class="logo-icon">✈</div>
+      <div>
+        <div class="logo-title">SkyTrack <span>Pro</span></div>
+        <div class="logo-sub">GLOBAL FLIGHT RADAR OPERATIONS</div>
+      </div>
+    </div>
+    
+    <div class="header-stats" id="headerStats"></div>
+    
+    <div class="header-time">
+      <div class="live-dot">● LIVE DATA FEED</div>
+      <div id="utcTime"></div>
+    </div>
+  </header>
+
+  <div class="workspace-layout">
+    
+    <aside class="left-panel">
+      <div class="panel-header-title">LIVE RADAR CHANNELS</div>
+      
+      <div class="controls-wrapper">
+        <input type="text" id="searchBox" placeholder="Search flight, airport, city..." />
+        <div class="action-row">
+          <div class="filter-btns">
+            <button class="filter-btn active" data-filter="ALL">ALL</button>
+            <button class="filter-btn" data-filter="INT">INT'L</button>
+            <button class="filter-btn" data-filter="DOM">DOM</button>
+          </div>
+          <select id="sortSelect">
+            <option value="id">Flight ID</option>
+            <option value="airline">Airline</option>
+            <option value="altitude">Altitude</option>
+            <option value="speed">Speed</option>
+          </select>
+        </div>
+        <div class="result-count" id="resultCount">Scanning flights...</div>
+      </div>
+
+      <div class="flight-list-container">
+        <div class="table-grid-header">
+          <span>FLIGHT</span>
+          <span>ROUTING</span>
+          <span>ALTITUDE</span>
+          <span>SPEED</span>
+          <span>STATUS</span>
+        </div>
+        <div id="flightRows"></div>
+      </div>
+    </aside>
+
+    <main class="center-map-area">
+      <div id="worldMap"></div>
+      <div class="map-layer-selector">
+        <button id="layerVectorBtn">Vector Dark</button>
+        <button id="layerSatBtn" class="active">Satellite View</button>
+      </div>
+      <div class="map-label" id="mapLabel">INITIALIZING RADAR CONSOLE SYSTEM...</div>
+    </main>
+
+    <aside class="right-panel" id="detailPanel">
+      <div class="no-selection">
+        <div class="no-sel-icon">📡</div>
+        <div class="no-sel-title">NO TARGET SELECTED</div>
+        <div class="no-sel-sub">Select an active en-route flight marker or list item to establish telemetry downlink.</div>
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
